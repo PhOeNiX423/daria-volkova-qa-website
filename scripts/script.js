@@ -1,4 +1,4 @@
-const gallery = document.getElementById("gallery");
+const categories = document.getElementById("categories");
 
 const modal = document.getElementById("modal");
 
@@ -13,7 +13,7 @@ fetch("data/certificates.json")
   .then((data) => {
     certificates = data;
 
-    certificates.forEach(createCard);
+    renderCategories();
 
     openCertificateFromHash();
   });
@@ -22,6 +22,10 @@ function createCard(certificate) {
   const card = document.createElement("div");
 
   card.className = "gallery-item";
+
+  if (certificate.layout === "wide") {
+    card.classList.add("wide");
+  }
 
   card.innerHTML = `
         <img
@@ -35,7 +39,45 @@ function createCard(certificate) {
     openModal(certificate);
   });
 
-  gallery.appendChild(card);
+  return card;
+}
+
+function renderCategories() {
+  categories.innerHTML = "";
+
+  const grouped = {};
+
+  certificates.forEach((certificate) => {
+    if (!grouped[certificate.category]) {
+      grouped[certificate.category] = [];
+    }
+
+    grouped[certificate.category].push(certificate);
+  });
+
+  Object.entries(grouped).forEach(([category, items]) => {
+    const section = document.createElement("section");
+
+    section.className = "category";
+
+    const title = document.createElement("h3");
+
+    title.textContent = category;
+
+    const gallery = document.createElement("div");
+
+    gallery.className = "gallery";
+
+    items.forEach((certificate) => {
+      gallery.appendChild(createCard(certificate));
+    });
+
+    section.appendChild(title);
+
+    section.appendChild(gallery);
+
+    categories.appendChild(section);
+  });
 }
 
 function openModal(certificate) {

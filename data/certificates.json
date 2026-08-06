@@ -2,6 +2,22 @@
   {
     "id": "DV-BR-01",
     "title": "Основы тестирования: краш-курс",
-    "image": "assets/certificates/DV-BR-01.jpg"
+    "image": "assets/certificates/DV-BR-01.jpg",
+    "layout": "normal",
+    "category": "Тестирование ПО // QA"
+  },
+  {
+    "id": "DV-BR-02",
+    "title": "Веб-тестирование для абсолютных новичков",
+    "image": "assets/certificates/DV-BR-02.jpg",
+    "layout": "normal",
+    "category": "Тестирование ПО // QA"
+  },
+  {
+    "id": "DV-WH-01",
+    "title": "HTML CSS JS",
+    "image": "assets/certificates/DV-WH-01.jpg",
+    "layout": "wide",
+    "category": "Веб-технологии // Web"
   }
 ]
